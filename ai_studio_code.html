@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ChE Roadmap" />
+  <title>CHE-2026-2028 // Interactive Industry Roadmap</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --grid-line: rgba(15, 34, 61, 0.05);
+      --card: #ffffff;
+      --card-alt: #f8fafd;
+      --navy: #0f223d;
+      --navy-soft: #1b365d;
+      --cyan: #0099d6;
+      --cyan-soft: rgba(0, 153, 214, 0.12);
+      --emerald: #0fa968;
+      --emerald-soft: rgba(15, 169, 104, 0.12);
+      --amber: #e68a00;
+      --amber-soft: rgba(230, 138, 0, 0.14);
+      --danger: #d93848;
+      --text: #142235;
+      --muted: #5a6b82;
+      --border: #d5e0ec;
+      --shadow: 0 8px 24px rgba(15, 34, 61, 0.08);
+      --radius: 14px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body.dark {
+      --bg: #081220;
+      --grid-line: rgba(56, 189, 248, 0.05);
+      --card: #0f1d32;
+      --card-alt: #142640;
+      --navy: #e2ecf8;
+      --navy-soft: #1b3356;
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.15);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.15);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.15);
+      --text: #e6eef8;
+      --muted: #93a7c2;
+      --border: #233b5d;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 24px 24px;
+      padding-bottom: 84px;
+      transition: background-color 0.25s, color 0.25s;
+    }
+
+    /* Top Blueprint Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #0f223d;
+      color: #fff;
+      padding: 12px 18px;
+      border-bottom: 3px solid #0099d6;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+
+    .brand-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: #7dd3fc;
+      text-transform: uppercase;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      margin-top: 2px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      transition: transform 0.1s, opacity 0.15s, background 0.15s;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: #0099d6; border-color: #0099d6; color: #fff; }
+    .btn-ai {
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      border: none;
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+    .btn-ghost-dark {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.22);
+      color: #fff;
+    }
+    .btn-sm { padding: 6px 10px; font-size: 12px; min-height: 34px; border-radius: 8px; }
+    .btn-exam-on { background: var(--amber); border-color: var(--amber); color: #111; font-weight: 800; }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px;
+    }
+
+    /* Exam Banner */
+    .exam-banner {
+      display: none;
+      background: var(--amber-soft);
+      border: 2px solid var(--amber);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 600;
+    }
+    .exam-banner.active { display: flex; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 540px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kpi-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .kpi-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 4px 0 2px;
+      color: var(--navy);
+    }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+
+    /* SVG Ring */
+    .ring-wrap { position: relative; width: 68px; height: 68px; flex-shrink: 0; }
+    .ring-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    /* Pipeline Block Flow (Fig 1.0) */
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+    @media (max-width: 1024px) {
+      .pipeline-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .pipeline-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .pipe-node {
+      border: 2px solid var(--border);
+      background: var(--card-alt);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.18s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .pipe-node:hover, .pipe-node.active {
+      border-color: var(--cyan);
+      background: var(--cyan-soft);
+      transform: translateY(-2px);
+    }
+    .pipe-node.launch {
+      background: #0f223d;
+      color: #fff;
+      border-color: #0099d6;
+    }
+    .pipe-node.launch .pipe-date { color: #7dd3fc; }
+    .pipe-node.launch .pipe-sub { color: #cbd5e1; }
+    .pipe-date {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+    .pipe-name { font-size: 13px; font-weight: 800; line-height: 1.25; }
+    .pipe-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .pipe-bar {
+      height: 6px;
+      background: rgba(128,128,128,0.2);
+      border-radius: 99px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+    .pipe-bar-fill {
+      height: 100%;
+      background: var(--emerald);
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+
+    /* Two-column Analytics + Focus Timer */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 16px;
+      margin: 18px 0;
+    }
+    @media (max-width: 900px) {
+      .split-grid { grid-template-columns: 1fr; }
+    }
+
+    .charts-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+    @media (max-width: 600px) {
+      .charts-row { grid-template-columns: 1fr; }
+    }
+
+    .bar-item { margin-bottom: 10px; }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .bar-track {
+      height: 10px;
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0099d6, #0fa968);
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+
+    /* Focus Timer Widget */
+    .timer-display {
+      font-family: var(--mono);
+      font-size: 42px;
+      font-weight: 800;
+      text-align: center;
+      padding: 10px 0;
+      color: var(--navy);
+      letter-spacing: 0.04em;
+    }
+    .timer-controls {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .protocol-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .pill {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11px;
+      line-height: 1.35;
+    }
+    .pill strong { display: block; color: var(--cyan); font-family: var(--mono); margin-bottom: 2px; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      white-space: nowrap;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #0f223d;
+      color: #fff;
+      border-color: #0099d6;
+    }
+
+    /* Task Cards */
+    .phase-banner {
+      background: linear-gradient(90deg, #0f223d, #1b365d);
+      color: #fff;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .phase-badge {
+      font-family: var(--mono);
+      background: #0099d6;
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-block;
+      margin-right: 8px;
+    }
+
+    .task-list { display: flex; flex-direction: column; gap: 10px; }
+    .task-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--cyan);
+      border-radius: 12px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 14px;
+      align-items: start;
+      transition: all 0.18s;
+    }
+    .task-item.done {
+      border-left-color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+    .task-item.done .task-title { text-decoration: line-through; opacity: 0.75; }
+
+    @media (max-width: 720px) {
+      .task-item { grid-template-columns: auto 1fr; }
+      .task-actions { grid-column: 1 / -1; justify-content: flex-end; }
+    }
+
+    .chk {
+      width: 26px;
+      height: 26px;
+      accent-color: #0fa968;
+      cursor: pointer;
+      margin-top: 2px;
+    }
+    .task-title { font-size: 15px; font-weight: 700; line-height: 1.35; }
+    .task-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      align-items: center;
+    }
+    .deliv-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .date-input {
+      border: 1px solid var(--border);
+      background: var(--card-alt);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-family: var(--mono);
+    }
+    .note-input {
+      width: 100%;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-alt);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-family: var(--sans);
+    }
+    .task-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* Matrix Table */
+    .matrix-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: center;
+    }
+    th {
+      background: #0f223d;
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    td:first-child { text-align: left; font-weight: 600; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 18, 32, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+    .prompt-box {
+      width: 100%;
+      min-height: 170px;
+      border: 1px solid var(--border);
+      background: var(--card-alt);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.5;
+      margin: 10px 0;
+      resize: vertical;
+    }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+
+    /* Bottom Tablet Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0f223d;
+      border-top: 2px solid #0099d6;
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 8px;
+      z-index: 45;
+    }
+    .nav-item {
+      color: #94a3b8;
+      background: none;
+      border: none;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+    .nav-item.active { color: #38bdf8; }
+
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0fa968;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+      z-index: 120;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div>
+      <div class="brand-meta">DWG NO. CHE-2026-2028 // REV 2.0 // TARGET: PROCESS OPT. &amp; AUTO.</div>
+      <div class="brand-title">1.5-Year Chemical Engineering Industry Dashboard</div>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-ghost-dark btn-sm" id="examToggleBtn" onclick="toggleExamMode()">80/20 Exam Rule: OFF</button>
+      <button class="btn btn-ghost-dark btn-sm" onclick="toggleDarkMode()">Theme</button>
+      <button class="btn btn-ghost-dark btn-sm" onclick="openBackupModal()">Backup / Sync</button>
+      <button class="btn btn-ai btn-sm" onclick="openAiModal(null)">Ask Gemini AI</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Exam Protection Banner -->
+    <div id="examBanner" class="exam-banner">
+      <div>
+        <strong>80/20 EXAM PROTECTION ACTIVE:</strong> External skills are paused during the 2-week midterm/final window. Focus on GPA — resume the day after your last exam!
+      </div>
+      <button class="btn btn-sm" onclick="toggleExamMode()">Resume Roadmap</button>
+    </div>
+
+    <!-- KPI Row -->
+    <section class="kpi-grid" id="sec-overview">
+      <div class="card kpi-card">
+        <div>
+          <div class="kpi-label">Overall Completion</div>
+          <div class="kpi-value" id="kpiPercent">0%</div>
+          <div class="kpi-sub" id="kpiCount">0 / 18 Core Milestones</div>
+        </div>
+        <div class="ring-wrap">
+          <svg width="68" height="68" viewBox="0 0 68 68">
+            <circle cx="34" cy="34" r="28" fill="none" stroke="rgba(128,128,128,0.2)" stroke-width="7"/>
+            <circle id="kpiRing" cx="34" cy="34" r="28" fill="none" stroke="#0fa968" stroke-width="7"
+              stroke-linecap="round" stroke-dasharray="175.93" stroke-dashoffset="175.93"
+              transform="rotate(-90 34 34)"/>
+          </svg>
+          <div class="ring-text" id="kpiRingText">0%</div>
+        </div>
+      </div>
+
+      <div class="card kpi-card">
+        <div>
+          <div class="kpi-label">Active Sprint Phase</div>
+          <div class="kpi-value" id="kpiPhase" style="font-size:20px;">Phase 1</div>
+          <div class="kpi-sub" id="kpiNextTask">Next: 2nd-year winter finals</div>
+        </div>
+      </div>
+
+      <div class="card kpi-card">
+        <div>
+          <div class="kpi-label">Public Proof of Work</div>
+          <div class="kpi-value" id="kpiProof">0 / 16</div>
+          <div class="kpi-sub">GitHub • PDF • LinkedIn • IG</div>
+        </div>
+      </div>
+
+      <div class="card kpi-card">
+        <div>
+          <div class="kpi-label">60-Min Focus Log</div>
+          <div class="kpi-value" id="kpiHours">0 hrs</div>
+          <div class="kpi-sub" id="kpiStreak">0 sessions completed</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIG 1.0 Interactive Block Flow Diagram -->
+    <section class="card" style="margin-bottom:18px;">
+      <div class="card-header">
+        <div class="card-title">FIG 1.0 — 18-Month Skill &amp; Internship Execution Pipeline (Tap Phase to Filter)</div>
+        <span style="font-size:12px;color:var(--muted);">Window: Dec 2026 – Jun 2028</span>
+      </div>
+      <div class="pipeline-grid" id="pipelineGrid"></div>
+    </section>
+
+    <!-- Analytics + 60-Min Focus Timer -->
+    <section class="split-grid">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Performance &amp; Skill Radar</div>
+          <span style="font-size:12px;color:var(--muted);">Live from checked milestones</span>
+        </div>
+        <div class="charts-row">
+          <div id="phaseBars"></div>
+          <div style="display:flex;flex-direction:column;align-items:center;">
+            <svg id="radarSvg" width="240" height="220" viewBox="0 0 240 220"></svg>
+            <div style="font-size:11px;color:var(--muted);font-family:var(--mono);">INDUSTRY READINESS RADAR</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Operating Protocol: 60-Min Sprint Timer</div>
+          <span style="font-size:11px;font-family:var(--mono);color:var(--cyan);">1 HR / DAY</span>
+        </div>
+        <div class="timer-display" id="timerDisplay">60:00</div>
+        <div class="timer-controls">
+          <button class="btn btn-primary btn-sm" id="timerStartBtn" onclick="toggleTimer()">Start Sprint</button>
+          <button class="btn btn-sm" onclick="resetTimer()">Reset 60m</button>
+          <button class="btn btn-sm" style="background:var(--emerald-soft);border-color:var(--emerald);color:var(--emerald);" onclick="logSession()">+ Log 1 Hr</button>
+        </div>
+        <div class="protocol-pills">
+          <div class="pill"><strong>1. 60-Min Daily Block</strong>Finish current sprint skill before shifting.</div>
+          <div class="pill"><strong>2. 80/20 Exam Rule</strong>Pause skills 2 wks before midterms/finals.</div>
+          <div class="pill"><strong>3. Project-First</strong>Max 2 wks tutorials without a deliverable.</div>
+          <div class="pill"><strong>4. Public Proof</strong>Publish every project to GitHub &amp; LinkedIn.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phase Task Manager -->
+    <section class="card" id="sec-tasks" style="margin-bottom:18px;">
+      <div class="card-header">
+        <div class="card-title">Execution Checklists &amp; Deliverables</div>
+        <button class="btn btn-sm" onclick="addCustomTaskPrompt()">+ Add Custom Task</button>
+      </div>
+
+      <div class="tabs" id="phaseTabs"></div>
+      <div id="phaseBanner"></div>
+      <div class="task-list" id="taskList"></div>
+    </section>
+
+    <!-- Public Portfolio Matrix -->
+    <section class="card" id="sec-matrix" style="margin-bottom:18px;">
+      <div class="card-header">
+        <div class="card-title">Public Portfolio &amp; Proof-of-Work Matrix</div>
+        <span style="font-size:12px;color:var(--muted);">Verify visibility before March–April &amp; 4th-year applications</span>
+      </div>
+      <div class="matrix-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Project Deliverable</th>
+              <th>GitHub</th>
+              <th>1-Page PDF</th>
+              <th>LinkedIn</th>
+              <th>Instagram</th>
+              <th>AI Review</th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Bonus Skills Backlog -->
+    <section class="card" id="sec-bonus">
+      <div class="card-header">
+        <div class="card-title">Bonus Skills Backlog (If Core Blueprint Finishes Early)</div>
+      </div>
+      <div class="task-list" id="bonusList"></div>
+    </section>
+  </main>
+
+  <!-- Bottom Tablet Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="scrollToSec('sec-overview', this)">Dashboard</button>
+    <button class="nav-item" onclick="scrollToSec('sec-tasks', this)">Milestones</button>
+    <button class="nav-item" onclick="scrollToSec('sec-matrix', this)">Portfolio</button>
+    <button class="nav-item" onclick="scrollToSec('sec-bonus', this)">Bonus</button>
+    <button class="nav-item" style="color:#38bdf8;" onclick="openAiModal(null)">Gemini AI</button>
+  </nav>
+
+  <!-- Gemini AI Command Modal -->
+  <div class="modal-backdrop" id="aiModal">
+    <div class="modal">
+      <div class="card-header">
+        <div class="card-title">Gemini AI Direct Assistant Bridge</div>
+        <button class="btn btn-sm" onclick="closeModal('aiModal')">Close</button>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-top:0;">
+        Choose an action preset or edit the prompt below. Clicking <strong>Copy &amp; Open Gemini AI</strong> copies your full project/task context to the clipboard and opens Gemini so you can paste immediately.
+      </p>
+      <div class="preset-row">
+        <button class="btn btn-sm" onclick="applyPreset('plan')">Step-by-Step Plan</button>
+        <button class="btn btn-sm" onclick="applyPreset('build')">Build Deliverable</button>
+        <button class="btn btn-sm" onclick="applyPreset('linkedin')">Draft LinkedIn Post</button>
+        <button class="btn btn-sm" onclick="applyPreset('interview')">Mock Interview</button>
+        <button class="btn btn-sm" onclick="applyPreset('review')">Full Roadmap Review</button>
+      </div>
+      <textarea id="aiPromptText" class="prompt-box"></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-sm" onclick="copyOnlyPrompt()">Copy Prompt Only</button>
+        <button class="btn btn-ai" onclick="copyAndOpenGemini()">Copy Prompt &amp; Open Gemini AI ↗</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup / Sync Modal -->
+  <div class="modal-backdrop" id="backupModal">
+    <div class="modal">
+      <div class="card-header">
+        <div class="card-title">Save / Restore Roadmap Progress (JSON)</div>
+        <button class="btn btn-sm" onclick="closeModal('backupModal')">Close</button>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-top:0;">
+        Your progress auto-saves on this tablet. Export this JSON to back up your projects or paste it into Gemini AI for a complete portfolio audit.
+      </p>
+      <textarea id="backupJson" class="prompt-box"></textarea>
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-sm" style="color:var(--danger);" onclick="resetAllData()">Reset All</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-sm" onclick="copyBackup()">Copy JSON</button>
+          <button class="btn btn-primary btn-sm" onclick="importBackup()">Restore JSON</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const PHASES = [
+      { id: 'P1', short: 'P1: DEC 26 - JAN 27', title: 'Phase 1: Six Sigma & Plant Basics', sub: 'Lean Six Sigma + P&ID', goal: 'Finish Lean Six Sigma + a documented DMAIC project in January so your CV is ready before March–April internship applications.' },
+      { id: 'P2', short: 'P2: FEB - APR 27', title: 'Phase 2: Apply Window + Python & SPC', sub: 'Python + SPC + Apply', goal: 'Execute March–April internship applications with Six Sigma already on your CV, while adding Python & SPC for technical interviews.' },
+      { id: 'P3', short: 'P3: MAY - SEP 27', title: 'Phase 3: Aspen Basics & 1st Plant Internship', sub: 'Aspen + 1st Internship', goal: 'Build core simulation competence before summer, then bridge textbook theory to physical equipment on a real plant floor.' },
+      { id: 'P4', short: 'P4: OCT 27 - JAN 28', title: 'Phase 4: Process & Energy Optimization', sub: 'Aspen Optimization', goal: 'Combine Aspen skills with energy/economic analysis to prove you can cut plant utility costs and emissions.' },
+      { id: 'P5', short: 'P5: FEB - JUN 28', title: 'Phase 5: Process Control & 4th-Year Placement', sub: 'PID Control + DCS', goal: 'Lock in practical control-loop competence and secure a high-impact 3rd/4th-year industrial placement.' }
+    ];
+
+    const DEFAULT_TASKS = [
+      // Phase 1
+      { id: 'p1-1', phase: 'P1', title: 'Complete 2nd-year winter finals with strong GPA', deliverable: 'Semester transcript', done: false, date: '', note: '' },
+      { id: 'p1-2', phase: 'P1', title: 'Master Lean Six Sigma Green Belt tools (DMAIC, 5 Whys, Fishbone, FMEA, Pareto)', deliverable: 'LSS summary + cert on profile', done: false, date: '', note: '' },
+      { id: 'p1-3', phase: 'P1', title: 'Learn Advanced Excel (Pivot tables, XLOOKUP, Power Query) & ISA-5.1 P&ID symbols', deliverable: 'P&ID cheat sheet + Excel model', done: false, date: '', note: '' },
+      { id: 'p1-4', phase: 'P1', title: 'Small Project #1: Complete a Lean Six Sigma DMAIC & P&ID process improvement case study (defect/waste reduction)', deliverable: '1-page PDF + LinkedIn post', done: false, date: '', note: '' },
+      // Phase 2
+      { id: 'p2-1', phase: 'P2', title: 'Update 1-page CV & LinkedIn with Six Sigma + Project #1; apply to 25+ plants (Feb–Apr)', deliverable: 'Application tracking sheet', done: false, date: '', note: '' },
+      { id: 'p2-2', phase: 'P2', title: 'Learn Python for engineering data (Pandas, NumPy, Matplotlib)', deliverable: 'Data-cleaning script on GitHub', done: false, date: '', note: '' },
+      { id: 'p2-3', phase: 'P2', title: 'Master Statistical Process Control (control charts, Cp, Cpk, capability)', deliverable: 'SPC calculation template', done: false, date: '', note: '' },
+      { id: 'p2-4', phase: 'P2', title: 'Small Project #2: Clean a public industrial time-series dataset (e.g., Tennessee Eastman), build SPC charts, and flag drift/faults', deliverable: 'GitHub repo + LinkedIn post', done: false, date: '', note: '' },
+      // Phase 3
+      { id: 'p3-1', phase: 'P3', title: 'Learn Aspen Plus or Aspen HYSYS basics (fluid packages, pumps, exchangers, distillation)', deliverable: 'Converged multi-unit flowsheet', done: false, date: '', note: '' },
+      { id: 'p3-2', phase: 'P3', title: 'Complete 1st industrial plant internship (4–6+ weeks floor exposure)', deliverable: 'Internship certificate + CV entry', done: false, date: '', note: '' },
+      { id: 'p3-3', phase: 'P3', title: 'Walk down at least 2 real plant units with P&IDs in hand (pumps, heat exchangers, valves)', deliverable: 'Personal plant engineering notes', done: false, date: '', note: '' },
+      { id: 'p3-4', phase: 'P3', title: 'Publish a concise post sharing 3 practical lessons learned from the plant floor', deliverable: 'LinkedIn & social post', done: false, date: '', note: '' },
+      // Phase 4
+      { id: 'p4-1', phase: 'P4', title: 'Master Aspen sensitivity analysis, design specs, and heat integration (pinch basics)', deliverable: 'Parametric study plots', done: false, date: '', note: '' },
+      { id: 'p4-2', phase: 'P4', title: 'Major Project #1: Optimize a distillation or reactor-separator unit in Aspen; calculate annual utility savings ($/yr) and CO2 reduction (tons/yr)', deliverable: 'GitHub + PDF report + LinkedIn', done: false, date: '', note: '' },
+      // Phase 5
+      { id: 'p5-1', phase: 'P5', title: 'Master practical PID tuning (P, I, D response, Ziegler-Nichols, cascade & ratio control)', deliverable: 'Tuning response comparison sheet', done: false, date: '', note: '' },
+      { id: 'p5-2', phase: 'P5', title: 'Understand DCS / PLC / SCADA architecture & basic APC/MPC concepts', deliverable: 'Control architecture summary', done: false, date: '', note: '' },
+      { id: 'p5-3', phase: 'P5', title: 'Major Project #2: Build a Python/MATLAB pipeline combining SPC drift detection with PID/cascade control adjustments on industrial data', deliverable: 'GitHub + PDF report + LinkedIn', done: false, date: '', note: '' },
+      { id: 'p5-4', phase: 'P5', title: 'Secure competitive 3rd-year summer or 4th-year final-semester plant internship', deliverable: 'Signed internship offer', done: false, date: '', note: '' }
+    ];
+
+    const DEFAULT_MATRIX = [
+      { id: 'm1', name: 'Small Project #1: Lean Six Sigma DMAIC & P&ID Improvement Case Study', github: false, pdf: false, linkedin: false, instagram: false },
+      { id: 'm2', name: 'Small Project #2: Python Plant Data Cleaning & SPC Fault Detection', github: false, pdf: false, linkedin: false, instagram: false },
+      { id: 'm3', name: 'Major Project #1: Aspen Unit Energy & Cost Optimization ($/yr + CO2)', github: false, pdf: false, linkedin: false, instagram: false },
+      { id: 'm4', name: 'Major Project #2: Closed-Loop Control & Data-Driven Optimization', github: false, pdf: false, linkedin: false, instagram: false }
+    ];
+
+    const DEFAULT_BONUS = [
+      { id: 'b1', title: 'Power BI / Tableau Dashboards', value: 'Building live KPI & plant OEE dashboards for management', done: false, date: '', note: '' },
+      { id: 'b2', title: 'SQL for Process Historians', value: 'Querying large time-series plant databases directly', done: false, date: '', note: '' },
+      { id: 'b3', title: 'HAZOP & Process Safety Basics', value: 'High-demand safety analysis for brownfield modifications', done: false, date: '', note: '' }
+    ];
+
+    const STORAGE_KEY = 'che_roadmap_2026_2028_v1';
+    let state = loadState();
+    let activePhase = 'ALL';
+    let currentAiContext = null;
+
+    // Timer state
+    let timerSeconds = 3600;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        tasks: JSON.parse(JSON.stringify(DEFAULT_TASKS)),
+        matrix: JSON.parse(JSON.stringify(DEFAULT_MATRIX)),
+        bonus: JSON.parse(JSON.stringify(DEFAULT_BONUS)),
+        examMode: false,
+        darkMode: false,
+        focusSessions: 0
+      };
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._toastT);
+      window._toastT = setTimeout(() => { t.style.display = 'none'; }, 2400);
+    }
+
+    function toggleDarkMode() {
+      state.darkMode = !state.darkMode;
+      saveState();
+    }
+
+    function toggleExamMode() {
+      state.examMode = !state.examMode;
+      saveState();
+    }
+
+    function renderAll() {
+      document.body.classList.toggle('dark', !!state.darkMode);
+      document.getElementById('examBanner').classList.toggle('active', !!state.examMode);
+      const examBtn = document.getElementById('examToggleBtn');
+      examBtn.textContent = state.examMode ? '80/20 Exam Rule: ON' : '80/20 Exam Rule: OFF';
+      examBtn.className = state.examMode ? 'btn btn-sm btn-exam-on' : 'btn btn-ghost-dark btn-sm';
+
+      renderKPIs();
+      renderPipeline();
+      renderCharts();
+      renderTabs();
+      renderTasks();
+      renderMatrix();
+      renderBonus();
+      document.getElementById('kpiHours').textContent = state.focusSessions + ' hrs';
+      document.getElementById('kpiStreak').textContent = state.focusSessions + ' sprint sessions logged';
+    }
+
+    function getPhaseStats(phaseId) {
+      const list = state.tasks.filter(t => t.phase === phaseId);
+      const done = list.filter(t => t.done).length;
+      return { total: list.length, done, pct: list.length ? Math.round((done / list.length) * 100) : 0 };
+    }
+
+    function renderKPIs() {
+      const total = state.tasks.length;
+      const done = state.tasks.filter(t => t.done).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('kpiPercent').textContent = pct + '%';
+      document.getElementById('kpiCount').textContent = `${done} / ${total} Core Milestones`;
+      document.getElementById('kpiRingText').textContent = pct + '%';
+      const circ = 175.93;
+      document.getElementById('kpiRing').style.strokeDashoffset = circ - (circ * pct) / 100;
+
+      const nextTask = state.tasks.find(t => !t.done);
+      if (nextTask) {
+        const pObj = PHASES.find(p => p.id === nextTask.phase);
+        document.getElementById('kpiPhase').textContent = pObj ? pObj.id + ' Active' : 'Active';
+        document.getElementById('kpiNextTask').textContent = 'Next: ' + nextTask.title.slice(0, 44) + (nextTask.title.length > 44 ? '…' : '');
+      } else {
+        document.getElementById('kpiPhase').textContent = '4th Year Ready!';
+        document.getElementById('kpiNextTask').textContent = 'All core roadmap milestones complete';
+      }
+
+      let proofDone = 0;
+      const proofTotal = state.matrix.length * 4;
+      state.matrix.forEach(m => {
+        if (m.github) proofDone++;
+        if (m.pdf) proofDone++;
+        if (m.linkedin) proofDone++;
+        if (m.instagram) proofDone++;
+      });
+      document.getElementById('kpiProof').textContent = `${proofDone} / ${proofTotal}`;
+    }
+
+    function renderPipeline() {
+      const grid = document.getElementById('pipelineGrid');
+      grid.innerHTML = PHASES.map(p => {
+        const st = getPhaseStats(p.id);
+        return `
+          <div class="pipe-node ${activePhase === p.id ? 'active' : ''}" onclick="selectPhase('${p.id}')">
+            <div>
+              <div class="pipe-date">${p.short}</div>
+              <div class="pipe-name">${p.sub}</div>
+              <div class="pipe-sub">${st.done}/${st.total} done (${st.pct}%)</div>
+            </div>
+            <div class="pipe-bar"><div class="pipe-bar-fill" style="width:${st.pct}%"></div></div>
+          </div>
+        `;
+      }).join('') + `
+        <div class="pipe-node launch" onclick="selectPhase('ALL')">
+          <div>
+            <div class="pipe-date">4TH YEAR LAUNCH</div>
+            <div class="pipe-name">FYP + Final Internship</div>
+            <div class="pipe-sub">Direct Industry Hire</div>
+          </div>
+          <div class="pipe-bar"><div class="pipe-bar-fill" style="width:${Math.round((state.tasks.filter(t=>t.done).length/state.tasks.length)*100)}%"></div></div>
+        </div>
+      `;
+    }
+
+    function renderCharts() {
+      // Phase bars
+      const barsEl = document.getElementById('phaseBars');
+      barsEl.innerHTML = PHASES.map(p => {
+        const st = getPhaseStats(p.id);
+        return `
+          <div class="bar-item">
+            <div class="bar-head"><span>${p.id}: ${p.sub}</span><span>${st.pct}%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${st.pct}%"></div></div>
+          </div>
+        `;
+      }).join('');
+
+      // SVG Skill Radar
+      const svg = document.getElementById('radarSvg');
+      const cx = 120, cy = 110, r = 74;
+      const axes = [
+        { label: 'LSS & P&ID', val: getPhaseStats('P1').pct / 100 },
+        { label: 'Python/SPC', val: getPhaseStats('P2').pct / 100 },
+        { label: 'Aspen/Plant', val: getPhaseStats('P3').pct / 100 },
+        { label: 'Energy/ROI', val: getPhaseStats('P4').pct / 100 },
+        { label: 'PID & DCS', val: getPhaseStats('P5').pct / 100 }
+      ];
+      const n = axes.length;
+      const pt = (i, radius) => {
+        const angle = (Math.PI * 2 * i) / n - Math.PI / 2;
+        return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
+      };
+
+      let html = '';
+      [0.25, 0.5, 0.75, 1].forEach(scale => {
+        const pts = axes.map((_, i) => pt(i, r * scale).join(',')).join(' ');
+        html += `<polygon points="${pts}" fill="none" stroke="rgba(128,128,128,0.28)" stroke-width="1"/>`;
+      });
+      axes.forEach((a, i) => {
+        const [x, y] = pt(i, r);
+        const [lx, ly] = pt(i, r + 18);
+        html += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgba(128,128,128,0.28)" stroke-width="1"/>`;
+        html += `<text x="${lx}" y="${ly}" font-size="9.5" font-weight="700" fill="currentColor" text-anchor="middle" dominant-baseline="middle">${a.label}</text>`;
+      });
+      const dataPts = axes.map((a, i) => pt(i, Math.max(0.08, a.val) * r).join(',')).join(' ');
+      html += `<polygon points="${dataPts}" fill="rgba(0, 153, 214, 0.30)" stroke="#0099d6" stroke-width="2.5"/>`;
+      axes.forEach((a, i) => {
+        const [px, py] = pt(i, Math.max(0.08, a.val) * r);
+        html += `<circle cx="${px}" cy="${py}" r="3.5" fill="#0fa968"/>`;
+      });
+      svg.innerHTML = html;
+    }
+
+    function selectPhase(pid) {
+      activePhase = pid;
+      renderPipeline();
+      renderTabs();
+      renderTasks();
+      document.getElementById('sec-tasks').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderTabs() {
+      const tabs = document.getElementById('phaseTabs');
+      const allBtn = `<button class="tab-btn ${activePhase === 'ALL' ? 'active' : ''}" onclick="setPhaseTab('ALL')">All Phases (${state.tasks.length})</button>`;
+      const phaseBtns = PHASES.map(p => {
+        const st = getPhaseStats(p.id);
+        return `<button class="tab-btn ${activePhase === p.id ? 'active' : ''}" onclick="setPhaseTab('${p.id}')">${p.id} (${st.done}/${st.total})</button>`;
+      }).join('');
+      tabs.innerHTML = allBtn + phaseBtns;
+    }
+
+    function setPhaseTab(pid) {
+      activePhase = pid;
+      renderPipeline();
+      renderTabs();
+      renderTasks();
+    }
+
+    function renderTasks() {
+      const banner = document.getElementById('phaseBanner');
+      if (activePhase === 'ALL') {
+        banner.innerHTML = `
+          <div class="phase-banner">
+            <div><span class="phase-badge">ALL PHASES</span><strong>Complete 18-Month Execution Pipeline</strong><div style="font-size:12px;color:#cbd5e1;margin-top:4px;">Mission Spec: Graduate directly into a competitive chemical engineering role without a master's degree.</div></div>
+          </div>`;
+      } else {
+        const p = PHASES.find(x => x.id === activePhase);
+        banner.innerHTML = `
+          <div class="phase-banner">
+            <div><span class="phase-badge">${p.short}</span><strong>${p.title}</strong><div style="font-size:12px;color:#cbd5e1;margin-top:4px;">${p.goal}</div></div>
+          </div>`;
+      }
+
+      const list = activePhase === 'ALL' ? state.tasks : state.tasks.filter(t => t.phase === activePhase);
+      document.getElementById('taskList').innerHTML = list.map(t => `
+        <div class="task-item ${t.done ? 'done' : ''}">
+          <input type="checkbox" class="chk" ${t.done ? 'checked' : ''} onchange="toggleTask('${t.id}')"/>
+          <div>
+            <div class="task-title"><span style="font-family:var(--mono);font-size:11px;color:var(--cyan);margin-right:6px;">[${t.phase}]</span>${escapeHtml(t.title)}</div>
+            <div class="task-meta">
+              <span class="deliv-tag">Deliverable: ${escapeHtml(t.deliverable)}</span>
+              <input type="date" class="date-input" value="${t.date || ''}" onchange="updateTaskField('${t.id}','date',this.value)" title="Completion Date"/>
+            </div>
+            <input type="text" class="note-input" placeholder="Save project link, GitHub URL, or progress notes here..." value="${escapeHtml(t.note || '')}" onchange="updateTaskField('${t.id}','note',this.value)"/>
+          </div>
+          <div class="task-actions">
+            <button class="btn btn-ai btn-sm" onclick="openAiModal('${t.id}')">Ask Gemini AI</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleTask(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      t.done = !t.done;
+      if (t.done && !t.date) t.date = new Date().toISOString().slice(0, 10);
+      saveState();
+      showToast(t.done ? 'Milestone completed!' : 'Milestone reopened');
+    }
+
+    function updateTaskField(id, field, val) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      t[field] = val;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      showToast('Saved locally');
+    }
+
+    function addCustomTaskPrompt() {
+      const title = prompt('Enter custom milestone title:');
+      if (!title) return;
+      const phase = activePhase === 'ALL' ? 'P1' : activePhase;
+      const deliverable = prompt('Expected proof / deliverable:', 'GitHub / PDF Note') || 'Deliverable';
+      state.tasks.push({ id: 'c-' + Date.now(), phase, title, deliverable, done: false, date: '', note: '' });
+      saveState();
+      showToast('Custom task added to ' + phase);
+    }
+
+    function renderMatrix() {
+      document.getElementById('matrixBody').innerHTML = state.matrix.map(m => `
+        <tr>
+          <td>${escapeHtml(m.name)}</td>
+          <td><input type="checkbox" class="chk" ${m.github ? 'checked' : ''} onchange="toggleMatrix('${m.id}','github')"/></td>
+          <td><input type="checkbox" class="chk" ${m.pdf ? 'checked' : ''} onchange="toggleMatrix('${m.id}','pdf')"/></td>
+          <td><input type="checkbox" class="chk" ${m.linkedin ? 'checked' : ''} onchange="toggleMatrix('${m.id}','linkedin')"/></td>
+          <td><input type="checkbox" class="chk" ${m.instagram ? 'checked' : ''} onchange="toggleMatrix('${m.id}','instagram')"/></td>
+          <td><button class="btn btn-ai btn-sm" onclick="openAiMatrix('${m.id}')">AI Help</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function toggleMatrix(id, col) {
+      const m = state.matrix.find(x => x.id === id);
+      if (!m) return;
+      m[col] = !m[col];
+      saveState();
+    }
+
+    function renderBonus() {
+      document.getElementById('bonusList').innerHTML = state.bonus.map(b => `
+        <div class="task-item ${b.done ? 'done' : ''}">
+          <input type="checkbox" class="chk" ${b.done ? 'checked' : ''} onchange="toggleBonus('${b.id}')"/>
+          <div>
+            <div class="task-title">${escapeHtml(b.title)}</div>
+            <div class="task-meta"><span class="deliv-tag">Industrial Value: ${escapeHtml(b.value)}</span></div>
+            <input type="text" class="note-input" placeholder="Add notes or resource links..." value="${escapeHtml(b.note || '')}" onchange="updateBonusNote('${b.id}',this.value)"/>
+          </div>
+          <div class="task-actions">
+            <button class="btn btn-ai btn-sm" onclick="openAiBonus('${b.id}')">Ask Gemini AI</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleBonus(id) {
+      const b = state.bonus.find(x => x.id === id);
+      if (!b) return;
+      b.done = !b.done;
+      saveState();
+    }
+
+    function updateBonusNote(id, val) {
+      const b = state.bonus.find(x => x.id === id);
+      if (!b) return;
+      b.note = val;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    // Focus Timer
+    function updateTimerDisplay() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timerStartBtn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = 'Resume Sprint';
+      } else {
+        btn.textContent = 'Pause';
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerDisplay();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = 'Start Sprint';
+            logSession();
+            alert('60-Minute Daily Block complete! Great job.');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSeconds = 3600;
+      document.getElementById('timerStartBtn').textContent = 'Start Sprint';
+      updateTimerDisplay();
+    }
+
+    function logSession() {
+      state.focusSessions = (state.focusSessions || 0) + 1;
+      saveState();
+      showToast('+1 hr sprint logged!');
+    }
+
+    // Gemini AI Bridge
+    function openAiModal(taskId) {
+      if (taskId) {
+        const t = state.tasks.find(x => x.id === taskId);
+        const p = PHASES.find(x => x.id === t.phase);
+        currentAiContext = { type: 'task', title: t.title, phase: p.title, deliverable: t.deliverable, note: t.note, done: t.done };
+      } else {
+        const next = state.tasks.find(x => !x.done) || state.tasks[0];
+        currentAiContext = { type: 'roadmap', title: next.title, phase: next.phase, deliverable: next.deliverable, note: next.note };
+      }
+      applyPreset('plan');
+      document.getElementById('aiModal').classList.add('open');
+    }
+
+    function openAiMatrix(id) {
+      const m = state.matrix.find(x => x.id === id);
+      currentAiContext = { type: 'project', title: m.name, phase: 'Public Portfolio Matrix', deliverable: 'GitHub + 1-Page PDF + LinkedIn + Instagram', note: '' };
+      applyPreset('build');
+      document.getElementById('aiModal').classList.add('open');
+    }
+
+    function openAiBonus(id) {
+      const b = state.bonus.find(x => x.id === id);
+      currentAiContext = { type: 'bonus', title: b.title, phase: 'Bonus Skills Backlog', deliverable: b.value, note: b.note };
+      applyPreset('plan');
+      document.getElementById('aiModal').classList.add('open');
+    }
+
+    function applyPreset(preset) {
+      const done = state.tasks.filter(t => t.done).length;
+      const total = state.tasks.length;
+      const ctx = currentAiContext || {};
+      const header = `[CHEMICAL ENGINEERING ROADMAP CONTEXT — DWG CHE-2026-2028]\nOverall Progress: ${done}/${total} core milestones (${Math.round((done/total)*100)}%)\nFocus Area: ${ctx.phase || 'Overall Roadmap'}\nTask/Project: ${ctx.title || 'General'}\nTarget Deliverable: ${ctx.deliverable || 'N/A'}\nSaved Notes/Links: ${ctx.note || 'None yet'}\n\n`;
+
+      const prompts = {
+        plan: header + `Give me a concrete, day-by-day 60-minute/day execution plan to complete this task within 1–2 weeks and produce the exact deliverable ("${ctx.deliverable}").`,
+        build: header + `Help me build the deliverable ("${ctx.deliverable}") right now. Give me a structured template, key engineering calculations/code structure, and common pitfalls to avoid.`,
+        linkedin: header + `Write a crisp, high-impact LinkedIn post showcasing this completed milestone/project with quantifiable engineering takeaways for chemical engineering recruiters.`,
+        interview: header + `Ask me 5 realistic technical interview questions related to "${ctx.title}" and evaluate my answers one by one.`,
+        review: header + `Audit my current progress across all 5 phases (${done}/${total} done), tell me what I should prioritize this week to stay on track for internships, and suggest next steps.`
+      };
+      document.getElementById('aiPromptText').value = prompts[preset] || prompts.plan;
+    }
+
+    async function copyOnlyPrompt() {
+      const txt = document.getElementById('aiPromptText').value;
+      await navigator.clipboard.writeText(txt);
+      showToast('Prompt copied to clipboard!');
+    }
+
+    async function copyAndOpenGemini() {
+      const txt = document.getElementById('aiPromptText').value;
+      try { await navigator.clipboard.writeText(txt); } catch (e) {}
+      showToast('Prompt copied! Paste in Gemini AI.');
+      window.open('https://gemini.google.com/app', '_blank');
+    }
+
+    // Backup
+    function openBackupModal() {
+      document.getElementById('backupJson').value = JSON.stringify(state, null, 2);
+      document.getElementById('backupModal').classList.add('open');
+    }
+    async function copyBackup() {
+      await navigator.clipboard.writeText(document.getElementById('backupJson').value);
+      showToast('Backup JSON copied!');
+    }
+    function importBackup() {
+      try {
+        const parsed = JSON.parse(document.getElementById('backupJson').value);
+        if (!parsed.tasks || !parsed.matrix) throw new Error('Invalid');
+        state = parsed;
+        saveState();
+        closeModal('backupModal');
+        showToast('Roadmap restored!');
+      } catch (e) {
+        alert('Invalid JSON backup format.');
+      }
+    }
+    function resetAllData() {
+      if (!confirm('Reset all checkboxes, notes, and sprint hours?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = loadState();
+      saveState();
+      closeModal('backupModal');
+      showToast('Dashboard reset');
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function scrollToSec(id, btn) {
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
